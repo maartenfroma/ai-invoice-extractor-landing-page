@@ -32,7 +32,9 @@ improve accuracy and save valuable time.
 
 st.divider()
 
-# CONTACT DETAILS
+# ==================================================
+# CONTACT INFORMATION
+# ==================================================
 
 st.header("Contact Information")
 
@@ -46,7 +48,6 @@ with col1:
     st.write("Castricum, Netherlands")
 
     st.write("📧 maartenfroma@hotmail.com")
-    st.write("📞 +31 6 24150200")
 
 with col2:
     st.subheader("Professional Profiles")
@@ -61,6 +62,25 @@ with col2:
         "https://github.com/maartenfroma"
     )
 
+st.divider()
+
+# ==================================================
+# BUSINESS INQUIRIES
+# ==================================================
+st.header("Business Inquiries")
+
+st.write("""
+Interested in AI Invoice Extractor, OCR automation,
+AI-powered document processing or custom business software?
+
+Feel free to get in touch.
+""")
+
+st.link_button(
+    "📬 Send Email",
+    "mailto:maartenfroma@hotmail.com",
+    use_container_width=True
+)
 st.divider()
 
 # SERVICES
