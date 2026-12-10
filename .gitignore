@@ -1,0 +1,40 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment Variables
+.env
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database backups
+*.sql
+*.dump
+
+# Local uploads (indien aanwezig)
+uploads/
+
+# OCR temp files
+temp/
+tmp/
+
+# Testing output
+test_output/
