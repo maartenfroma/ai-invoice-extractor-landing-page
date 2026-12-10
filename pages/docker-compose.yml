@@ -1,0 +1,7 @@
+services:
+  landing-page:
+    build: .
+    container_name: ai-invoice-extractor-landing
+    restart: unless-stopped
+    ports:
+      - "8504:8501"
