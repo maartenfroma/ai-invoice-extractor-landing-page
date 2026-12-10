@@ -2,7 +2,7 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Home | AI Invoice Extractor",
+    page_title="AI Invoice Extractor | OCR Invoice Processing",
     page_icon="📄",
     layout="wide"
 )

@@ -1,7 +1,7 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Features | FactuurPiloot",
+    page_title="Features | AI Invoice Extractor",
     page_icon="📄",
     layout="wide"
 )
@@ -10,7 +10,7 @@ st.title("⚡ Features")
 
 st.markdown(
     """
-    Discover how FactuurPiloot automates invoice processing
+    Discover how AI Invoice Extractor automates invoice processing
     using OCR, AI and smart validation.
     """
 )
