@@ -1,104 +1,149 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Pricing | AI Invoice Extractor",
-    page_icon="📄",
+    page_title="Pricing | FactuurPiloot",
+    page_icon="💰",
     layout="wide"
 )
 
+# Stripe links
+FREE_URL = "#"
+STARTER_URL = "#"
+PRO_URL = "#"
+BUSINESS_URL = "#"
+
 st.title("💰 Pricing")
 
-st.write("""
-Simple, transparent pricing with all features included.
+st.markdown("""
+### Simple pricing. No hidden fees.
 
-Choose the plan that matches your monthly invoice volume.
+✅ All plans include exactly the same functionality.
+
+✅ The only difference is the number of invoices you can process each month.
 """)
 
 st.divider()
 
 col1, col2, col3, col4 = st.columns(4)
 
+# FREE
 with col1:
-    st.subheader("Free")
-    st.header("€0")
+    with st.container(border=True):
 
-    st.write("✅ 10 invoices / month")
-    st.write("✅ All features included")
-    st.write("✅ OCR Extraction")
-    st.write("✅ AI Analysis")
-    st.write("✅ Smart Validation")
-    st.write("✅ Dashboard Analytics")
+        st.subheader("Free")
 
+        st.header("€0")
+        st.caption("per month")
+
+        st.markdown("### 25")
+        st.caption("Invoices per month")
+
+        st.write("")
+        st.write("")
+        st.write("")
+        st.write("")
+
+        st.button(
+            "Current Plan",
+            disabled=True,
+            use_container_width=True
+        )
+
+# STARTER
 with col2:
-    st.subheader("Starter")
-    st.header("€2.49 / month")
+    with st.container(border=True):
 
-    st.write("✅ 50 invoices / month")
-    st.write("✅ All features included")
-    st.write("✅ Best for freelancers")
+        st.subheader("Starter")
 
+        st.header("€4.99")
+        st.caption("per month")
+
+        st.markdown("### 100")
+        st.caption("Invoices per month")
+
+        st.write("")
+        st.write("")
+        st.write("")
+        st.write("")
+
+        st.link_button(
+            "Start Starter",
+            STARTER_URL,
+            use_container_width=True
+        )
+
+# PRO
 with col3:
-    st.subheader("Pro ⭐")
-    st.header("€4.99 / month")
+    with st.container(border=True):
 
-    st.write("✅ 200 invoices / month")
-    st.write("✅ All features included")
-    st.write("✅ Best for small businesses")
+        st.subheader("⭐ Pro")
 
+        st.header("€9.99")
+        st.caption("per month")
+
+        st.markdown("### 250")
+        st.caption("Invoices per month")
+
+        st.write("")
+        st.write("")
+        st.write("")
+        st.write("")
+
+        st.link_button(
+            "Start Pro",
+            PRO_URL,
+            use_container_width=True
+        )
+
+# BUSINESS
 with col4:
-    st.subheader("Business")
-    st.header("€9.99 / month")
+    with st.container(border=True):
 
-    st.write("✅ 1000 invoices / month")
-    st.write("✅ All features included")
-    st.write("✅ Best for accountants")
+        st.subheader("Business")
+
+        st.header("€19.99")
+        st.caption("per month")
+
+        st.markdown("### 1000")
+        st.caption("Invoices per month")
+
+        st.write("")
+        st.write("")
+        st.write("")
+        st.write("")
+
+        st.link_button(
+            "Start Business",
+            BUSINESS_URL,
+            use_container_width=True
+        )
 
 st.divider()
 
-st.header("All Plans Include")
+st.header("Everything Included")
 
-feature1, feature2, feature3 = st.columns(3)
+f1, f2, f3 = st.columns(3)
 
-with feature1:
+with f1:
     st.write("✅ OCR Extraction")
-    st.write("✅ AI Analysis")
+    st.write("✅ AI Invoice Analysis")
     st.write("✅ Smart Validation")
 
-with feature2:
+with f2:
     st.write("✅ OCR Confidence Scoring")
     st.write("✅ Dashboard Analytics")
     st.write("✅ Multi-Currency Support")
 
-with feature3:
+with f3:
     st.write("✅ Excel Export")
     st.write("✅ CSV Export")
     st.write("✅ JSON Export")
+    st.write("✅ XML Export")
+    st.write("✅ PDF Export")
 
 st.divider()
 
-st.header("Why So Affordable?")
-
-st.write("""
-AI Invoice Extractor is designed to make invoice automation
-accessible for freelancers, small businesses and accountants.
-
-All plans include the same functionality. The only difference
-is the number of invoices you can process each month.
-""")
-
-st.divider()
-
-st.header("Need More Capacity?")
-
-st.write("""
-Need more than 1000 invoices per month or looking for a
-custom automation solution?
-
-Contact us for a custom plan.
-""")
-
-st.link_button(
-    "📬 Contact Us",
-    "mailto:maartenfroma@hotmail.com",
-    use_container_width=True
+st.success(
+    "Every plan includes exactly the same features. "
+    "Only the monthly invoice limit changes."
 )
