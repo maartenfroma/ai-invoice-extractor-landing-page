@@ -9,9 +9,9 @@ logging.basicConfig(level=logging.INFO)
 
 # Stripe links
 FREE_URL = "#"
-STARTER_URL = os.getenv("STARTER_URL")
-PRO_URL = os.getenv("PRO_URL")
-BUSINESS_URL = os.getenv("BUSINESS_URL")
+STARTER_URL = st.secrets["STARTER_URL"]
+PRO_URL = st.secrets["PRO_URL"]
+BUSINESS_URL = st.secrets["BUSINESS_URL"]   
 
 st.session_state[]
 

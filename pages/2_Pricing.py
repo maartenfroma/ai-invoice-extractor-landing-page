@@ -4,7 +4,7 @@ import streamlit as st
 if "stripe_links" not in st.session_state:
     st.session_state["stripe_links"] = {
             
-        "free": "#",
+        "free": "",
         "starter": st.secrets["STARTER_URL"],
         "pro": st.secrets["PRO_URL"],
         "business": st.secrets["BUSINESS_URL"]
