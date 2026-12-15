@@ -1,6 +1,19 @@
 import streamlit as st
+import os
 import logging
+from dotenv import load_dotenv
+
+load_dotenv()
+
 logging.basicConfig(level=logging.INFO)
+
+# Stripe links
+FREE_URL = "#"
+STARTER_URL = os.getenv("STARTER_URL")
+PRO_URL = os.getenv("PRO_URL")
+BUSINESS_URL = os.getenv("BUSINESS_URL")
+
+st.session_state[]
 
 # Set page configuration for the Streamlit app
 st.set_page_config(

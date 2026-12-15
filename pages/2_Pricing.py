@@ -1,16 +1,24 @@
+import os
 import streamlit as st
 
+if "stripe_links" not in st.session_state:
+    st.session_state["stripe_links"] = {
+            
+        "free": "#",
+        "starter": os.getenv("STARTER_URL"),
+        "pro": os.getenv("PRO_URL"),
+        "business": os.getenv("BUSINESS_URL")
+    }
+
 st.set_page_config(
-    page_title="Pricing | FactuurPiloot",
+    page_title="Pricing | AI Invoice Extractor",
     page_icon="💰",
     layout="wide"
 )
 
-# Stripe links
-FREE_URL = "#"
-STARTER_URL = "#"
-PRO_URL = "#"
-BUSINESS_URL = "#"
+STARTER_URL = os.getenv("STARTER_URL")
+PRO_URL = os.getenv("PRO_URL")
+BUSINESS_URL = os.getenv("BUSINESS_URL")
 
 st.title("💰 Pricing")
 
@@ -35,7 +43,7 @@ with col1:
         st.header("€0")
         st.caption("per month")
 
-        st.markdown("### 25")
+        st.markdown("### 5")
         st.caption("Invoices per month")
 
         st.write("")
