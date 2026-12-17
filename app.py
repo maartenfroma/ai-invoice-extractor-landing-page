@@ -1,6 +1,7 @@
 import streamlit as st
 import os
 import logging
+from streamlit.errors import StreamlitSecretsNotFoundError
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -9,13 +10,13 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 
 def get_secrets(key: str, default: str = "#") -> str:
-    
-    if os.getenv(key):
-        return os.getenv(key)
+    value = os.getenv(key)
+    if value:
+        return value
     try:
         return st.secrets.get(key, default)
     
-    except KeyError:
+    except (KeyError, StreamlitSecretsNotFoundError):
         return default
     
 
