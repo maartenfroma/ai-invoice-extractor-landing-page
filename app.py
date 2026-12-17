@@ -1,7 +1,7 @@
 import streamlit as st
 import os
 import logging
-from streamlit.errors import StreamlitSecretsNotFoundError
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -16,7 +16,10 @@ def get_secrets(key: str, default: str = "#") -> str:
     try:
         return st.secrets.get(key, default)
     
-    except (KeyError, StreamlitSecretsNotFoundError):
+    except Exception as e:
+        logging.error(f"Error retrieving secret for key '{key}': {e}")
+        print(f"Error retrieving secret for key '{key}': {e}")
+        
         return default
     
 
