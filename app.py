@@ -5,13 +5,25 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 logging.basicConfig(level=logging.INFO)
+
+def get_secrets(key: str, default: str = "#") -> str:
+    
+    if os.getenv(key):
+        return os.getenv(key)
+    try:
+        return st.secrets.get(key, default)
+    
+    except KeyError:
+        return default
+    
 
 # Stripe links
 FREE_URL = "#"
-STARTER_URL = st.secrets.get("STARTER_URL", "#")
-PRO_URL = st.secrets.get("PRO_URL", "#")
-BUSINESS_URL = st.secrets.get("BUSINESS_URL", "#")   
+STARTER_URL = get_secrets("STARTER_URL", "#")
+PRO_URL = get_secrets("PRO_URL", "#")
+BUSINESS_URL = get_secrets("BUSINESS_URL", "#")   
 
 
 # Set page configuration for the Streamlit app
