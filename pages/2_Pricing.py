@@ -1,13 +1,23 @@
 import os
 import streamlit as st
 
+def get_secret(key: str, default: str = "#"):
+    
+    if os.getenv(key):
+        return os.getenv(key, default)
+    try:
+        return st.secrets.get(key, default)
+    
+    except Exception as e:
+        return default
+
 if "stripe_links" not in st.session_state:
     st.session_state["stripe_links"] = {
             
         "free": "",
-        "starter": st.secrets["STARTER_URL"],
-        "pro": st.secrets["PRO_URL"],
-        "business": st.secrets["BUSINESS_URL"]
+        "starter": get_secret("STARTER_URL"),
+        "pro": get_secret("PRO_URL"),
+        "business": get_secret("BUSINESS_URL")
     }
 
 st.set_page_config(
@@ -63,7 +73,7 @@ with col2:
 
         st.subheader("Starter")
 
-        st.header("€4.99")
+        st.header("€14.99")
         st.caption("per month")
 
         st.markdown("### 100")
@@ -86,12 +96,12 @@ with col3:
 
         st.subheader("⭐ Pro")
 
-        st.header("€9.99")
+        st.header("€29.99")
         st.caption("per month")
 
-        st.markdown("### 250")
+        st.markdown("### 300")
         st.caption("Invoices per month")
-
+    
         st.write("")
         st.write("")
         st.write("")
@@ -109,7 +119,7 @@ with col4:
 
         st.subheader("Business")
 
-        st.header("€19.99")
+        st.header("€59.99")
         st.caption("per month")
 
         st.markdown("### 1000")
